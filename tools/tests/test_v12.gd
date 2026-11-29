@@ -106,7 +106,7 @@ func _process(_d: float) -> bool:
 			step = 8; wait = 3
 		8:
 			ok("V-13", "leave window open, solo round paused, touch blocked", game.leave_modal.is_open() and gs.round_state == gs.RoundState.PAUSED and game.get_node("HUD/TouchControls").is_blocked.call())
-			ok("V-14", "solo message", game.leave_modal._message.text == "Your progress in this run will be lost.", game.leave_modal._message.text)
+			ok("V-14", "solo message", game.leave_modal._message.text.ends_with("is saved. Come back and tap RESUME to try it again."), game.leave_modal._message.text)
 			var e := InputEventAction.new(); e.action = "ui_cancel"; e.pressed = true
 			Input.parse_input_event(e)
 			step = 9; wait = 3

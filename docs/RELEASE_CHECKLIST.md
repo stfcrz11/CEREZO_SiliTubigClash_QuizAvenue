@@ -1,8 +1,8 @@
 # Release Readiness Checklist and Evidence Index (PT7 · PA2)
 
-Status for **v1.3.0** (2026-11-24).
+Status for **v1.3.5** (2026-11-29).
 
-## 1. Minimum game requirements (module) — status in v1.3.0
+## 1. Minimum game requirements (module) — status in v1.3.5
 
 | Requirement | Where | Status |
 |---|---|---|
@@ -13,15 +13,15 @@ Status for **v1.3.0** (2026-11-24).
 | Pause or settings + restart / retry | Pause button / Esc → pause menu (settings, HELP, LEAVE), Play Again / Retry / Next Round | Done (v1.3 pause menu) |
 | Credits and acknowledgements | CREDITS button in game, `CREDITS.md`, README | Done — **audio sources still to add** |
 | Player-data / service component | Local profile, leaderboard with tamper check, reset | Done |
-| Error handling, stable installable build | Connection errors, damaged saves, backgrounding | **Rebuild APK for 1.3.0 and install from clean** |
+| Error handling, stable installable build | Connection errors, damaged saves, backgrounding | Clean install of 1.3.4 recorded (`ci.mp4`); **export 1.3.5 and repeat** |
 
 ## 2. Release steps (to do)
 
 - [ ] Fill in the audio sources in `CREDITS.md` and `docs/RESPONSIBLE_DEVELOPMENT.md`
 - [ ] Copy the tileset's and template's license terms into `docs/RESPONSIBLE_DEVELOPMENT.md`
-- [ ] Export the Android APK (Project → Export → Android) as `build/SiliTubig_QuizAvenue.apk` (version 1.3.0, code 5)
+- [ ] Export the Android APK (Project → Export → Android) as `build/SiliTubig_QuizAvenue_v1.3.5.apk` (version 1.3.5, code 9)
 - [ ] Uninstall the old app, install the new APK, run TC-01…TC-28 and H-01…H-10 on the phone
-- [ ] Record the commit ID in README; tag the release: `git tag v1.3.0` then `git push origin v1.3.0`
+- [ ] Record the commit ID in README; tag the release: `git tag v1.3.5` then `git push origin v1.3.5`
 - [ ] Fill the acceptance summary in `TEST_PLAN.md` and the phone table in `PERFORMANCE.md`
 
 ## 3. Evidence index
@@ -38,5 +38,6 @@ Status for **v1.3.0** (2026-11-24).
 | v1.3 HUD / pause sketches (design source) | *your sketch photos — add them to the evidence folder* |
 | v1.3 screenshots (HUD, pause menu, help, frozen, settings layout) | *take them on your phone; PC versions were checked by `tools/tests/shot_hud.gd`* |
 | Automated tests | `tools/tests/` |
+| Phone screen recordings, 2026-11-24 (1600×720, in the student's Videos folder) | `clean_install.mp4` 9:15 PM (install + launch, v1.2.0 shown); `d10.mp4` (D-10 before: number keyboard, one dot, v1.2.0); `ip.mp4` (D-10 after, v1.3.3); `p1.mp4` (D-11 rename, v1.3.3); `p2.mp4` (D-08 reset + D-09 stale join error before fix, v1.3.3); `ci.mp4` 10:38 PM (clean install + launch, v1.3.4); `a.mp4` (12-letter rename, v1.3.4); `b.mp4` (D-09 after: wrong IP → CANCEL → solo LEAVE → clean title, v1.3.4); `c.mp4` (Layout swap + Reset my data → "Player", v1.3.4); `perf.mp4` (Solo Round 1 on the phone: scrolls, Yelo Shield, TAMA! popup, to 5/6 at 2:19, v1.3.4) |
 | Weekly reflections | *your own PDFs: Lastname_Firstname_Week##_Reflection.pdf* |
-| Commits | https://github.com/stfcrz11/CEREZO_SiliTubigClash_TaskAvenue/commits |
+| Commits | https://github.com/stfcrz11/CEREZO_SiliTubigClash_QuizAvenue/commits |
