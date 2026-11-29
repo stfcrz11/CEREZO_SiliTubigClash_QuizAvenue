@@ -2,9 +2,7 @@
   <img src="assets/icon/icon.png" alt="Sili-Tubig: Quiz Avenue icon" width="160">
 </p>
 
-<p align="center">
 # Sili-Tubig: Quiz Avenue
-</p>
 
 <p align="center">
   <a href="https://github.com/stfcrz11/CEREZO_SiliTubigClash_QuizAvenue/releases/latest/download/SiliTubig_QuizAvenue.apk"><b>⬇ Download for Android (APK)</b></a>
