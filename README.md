@@ -1,4 +1,14 @@
+<p align="center">
+  <img src="assets/icon/icon.png" alt="Sili-Tubig: Quiz Avenue icon" width="160">
+</p>
+
 # Sili-Tubig: Quiz Avenue
+
+<p align="center">
+  <a href="https://github.com/stfcrz11/CEREZO_SiliTubigClash_QuizAvenue/releases/latest/download/SiliTubig_QuizAvenue.apk"><b>⬇ Download for Android (APK)</b></a>
+  ·
+  <a href="https://github.com/stfcrz11/CEREZO_SiliTubigClash_QuizAvenue/releases">All releases</a>
+</p>
 
 Individual prototype for PEBSIT 004 LAB (MAD2) Preliminary Examination.
 Adopted, with the instructor's permission, from the group project
@@ -18,12 +28,35 @@ entry), where I served as tester and support developer.
 | Engine | Godot 4.7.2-stable, GDScript |
 | Repository | https://github.com/stfcrz11/CEREZO_SiliTubigClash_QuizAvenue |
 | Current commit | run `git log -1 --format=%h` and record it here for each weekly submission |
-| Install | Android: copy `build/SiliTubig_QuizAvenue.apk` to the phone and open it (allow "install unknown apps"). PC: open the folder in Godot 4.7 and press F5 |
+| Install | Android: see [Download and install](#download-and-install). PC: open the folder in Godot 4.7 and press F5 |
 | Known limitations | see "Incomplete / not attempted" and "Known issues" below |
 
 Course documents (MOBILE DEV 002, Weeks 13-18) are in [`docs/`](docs/): theme and
 design, data and security, test plan, performance, usability test kit,
 responsible development (AI and asset disclosure), user guide, release checklist.
+
+## Download and install
+
+**Android phone (Android 7.0 or newer)**
+
+1. On the phone, open
+   **[Download SiliTubig_QuizAvenue.apk](https://github.com/stfcrz11/CEREZO_SiliTubigClash_QuizAvenue/releases/latest/download/SiliTubig_QuizAvenue.apk)**
+   (always the newest version; older ones are on the
+   [Releases page](https://github.com/stfcrz11/CEREZO_SiliTubigClash_QuizAvenue/releases)).
+2. Open the downloaded file. If Android asks, allow **Install unknown apps**
+   for your browser or file manager.
+3. Tap **Install**, then **Open**. The app is called
+   **Sili-Tubig: Quiz Avenue** and uses the icon above.
+
+Already have Task Avenue or an older Quiz Avenue? The new APK installs as an
+update: your name, settings, Solo progress and leaderboard are kept.
+
+**LAN play:** every phone must be on the same Wi-Fi or phone hotspot. One
+player taps PLAY → HOST GAME, the others tap PLAY → JOIN GAME and pick the
+game from the list (or type the host's IP). Playing alone: PLAY → SOLO VS BOT.
+
+**Windows / PC:** there is no Windows build yet. Open this folder in
+Godot 4.7.2 and press F5.
 
 ## New name: Quiz Avenue
 

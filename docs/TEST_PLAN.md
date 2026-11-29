@@ -4,9 +4,10 @@
 
 | Item | Value |
 |---|---|
-| Build | 1.3.5 (Android version code 9), commit: *record `git log -1 --format=%h` after the 1.3.5 commit* (last tested phone build: 1.3.4, d6a3693) |
+| Build | 1.3.5 (Android version code 9), commit 5c007be, tag v1.3.5, APK `build/SiliTubig_QuizAvenue_v1.3.5.apk` (last build tested on the phone: 1.3.4, d6a3693) |
 | Development PC | Windows 11 Home, NVIDIA GeForce MX250, Godot 4.7.2-stable |
-| Target devices | *fill in: phone model, Android version, screen size* (at least one physical phone + one emulator or second phone) |
+| Target devices | Android phone, 1600×720 screen recordings, Android keyboard (Gboard-style) — *fill in: phone model and Android version*; Windows 11 PC |
+| Phone evidence | Screen recordings of 2026-11-24 in the student's Videos folder (listed in §3, "Phone checks", and in `RELEASE_CHECKLIST.md` §3) |
 | Network | Phone hotspot or home Wi-Fi, UDP ports 7777 (game) and 7778 (discovery) allowed |
 
 **Acceptance criteria (release candidate):** all critical paths below pass on a phone; no open
@@ -40,15 +41,15 @@ these results are real but are **not** phone tests. Repeat them yourself and add
 
 | ID | Steps | Expected | Actual | Status |
 |---|---|---|---|---|
-| TC-01 | Open the game; press HOW TO PLAY, CREDITS; close with ✕/Esc | Windows open and close; version "v1.3.5" bottom left | Screenshots 1280×720 (`tools/tests/shot_ui.gd`): all windows render | Executed (AI): Pass |
+| TC-01 | Open the game; press HOW TO PLAY, CREDITS; close with ✕/Esc | Windows open and close; version "v1.3.5" bottom left | Screenshots 1280×720 (`tools/tests/shot_ui.gd`): all windows render. Phone: title with PLAY, HOW TO PLAY, LEADERBOARD, CREDITS, QUIT and "v1.3.4" after a clean install (`ci.mp4`) | Pass (PC + phone, v1.3.4) |
 | TC-02 | Change player name to an invalid value | Error message, name not saved | DT-01…04 | Executed (AI): Pass |
 | TC-03 | Solo Round 4: Tubig stands still | Bots tag; 2 Huling Hirit tries; then "SILI WINS…", button "Retry Round 4" | As expected (`sim_solo.gd`, SIM_ROUND=4) | Executed (AI): Pass |
 | TC-04 | Win a solo round | "Next Round" button; best round saved and shown in PLAY window | End panel "Next Round" seen in screenshot test; best-round display not yet checked by hand | Partly executed |
 | TC-05 | Host + 2 joiners on one PC (multiple instances) | All see each other; START works | Tested in v1.0 (PROJECT_STATE test runs) | Re-test on phones |
 | TC-06 | 7th player joins | Refused | Not re-tested since v1.0 | Not run |
 | TC-07 | Keyboard: WASD, Shift, E | Moves, sprints, uses station | E opens station quiz (`sim_e.gd`) | Executed (AI): Pass |
-| TC-08 | Phone: joystick, RUN, USE button next to a cooler | USE appears only near a station; tap opens quiz | `use_available` true next to a cooler (`sim_e.gd`); real touch not tested | Phone test needed |
-| TC-09 | Pick up a scroll, answer correctly | Count goes up; popup TAMA! | Tested in v1.0 | Re-test |
+| TC-08 | Phone: joystick, RUN, USE button next to a cooler | USE appears only near a station; tap opens quiz | Phone: joystick and RUN move the Tubig; USE shows next to the Buko Pandan cooler ("tap USE" label), the quiz opens and the Yelo Shield starts (`perf.mp4`) | Pass (phone, v1.3.4) |
+| TC-09 | Pick up a scroll, answer correctly | Count goes up; popup TAMA! | Phone, Solo Round 1: scroll quiz (A–D, 15 s timer), TAMA! popup "Answer: Ifugao", count 3/6 → 5/6 during the clip (`perf.mp4`) | Pass (phone, v1.3.4) |
 | TC-10 | 2 Tubigs: ask for help, teammate says YES | Question moves to helper | Tested in v1.0 | Re-test |
 | TC-11 | Sili touches Tubig | Ice block, "SAVE name!" | Seen in screenshot test | Executed (AI): Pass |
 | TC-12 | All Tubigs frozen (team game) | "SILI WINS! ALL TUBIG FROZEN" | Tested in v1.0 | Re-test |
@@ -56,7 +57,7 @@ these results are real but are **not** phone tests. Repeat them yourself and add
 | TC-14 | Solo: get tagged, answer 2 hard questions | Thawed, 2 s safety | As expected (`sim_solo.gd`) | Executed (AI): Pass |
 | TC-15 | Start 2 rounds; list station cells | All inside the maze (≥2 cells from edge), on road, not under a scroll, different each round | As expected, 2 runs (`sim_e.gd`) | Executed (AI): Pass |
 | TC-16 | Walk over a cooler without pressing E | No question | No question | Executed (AI): Pass |
-| TC-17 | Press E on a cooler, answer correctly | Yelo Shield ~10 s; cooler rests 20 s | Shield 8.9 s left, rest 19 s when checked | Executed (AI): Pass |
+| TC-17 | Press E on a cooler, answer correctly | Yelo Shield ~10 s; cooler rests 20 s | PC: shield 8.9 s left, rest 19 s when checked. Phone: "YELO SHIELD 10s" counting down to 4s, bubble around the Tubig (`perf.mp4`) | Pass (PC + phone) |
 | TC-18 | Bot tags a shielded Tubig | Tag blocked, Sili extinguished 5 s | Stun 4.9 s | Executed (AI): Pass |
 | TC-19 | Press E next to a Kalamansi gate, answer correctly | Moved to the other side | Cell (20,6) as expected | Executed (AI): Pass |
 | TC-20 | Rounds 3–4 bots | Bots use peppers, retry after a wrong bugtong, tag | Seen in real-time runs | Executed (AI): Pass |
@@ -64,8 +65,8 @@ these results are real but are **not** phone tests. Repeat them yourself and add
 | TC-22 | Change settings, restart the app | Settings kept | Not run yet (v1.0 tested audio) | Not run |
 | TC-23 | Phone: go to home screen mid-round | Round paused on return | Not run | Phone test needed |
 | TC-24 | Host closes the game mid-round | Clients return to title with "The host left the game." | Tested in an earlier version | Re-test |
-| TC-25 | Join with a wrong IP | "Could not connect…" message | Not re-tested | Not run |
-| TC-27 | Solo: pause menu → LEAVE → LEAVE GAME? → LEAVE | Title screen | v1.2 run as expected (`test_leave.gd`, ROLE=solo); v1.3: LEAVE moved into the pause menu, script updated, re-run by hand on the phone | Re-test |
+| TC-25 | Join with a wrong IP | "Could not connect…" message | Phone: 192.168.43.1 with no host → "Connecting…", then "Could not connect. Check the IP and that you are on the same Wi-Fi/hotspot" (`ip.mp4` v1.3.3, `b.mp4` v1.3.4) | Pass (phone) |
+| TC-27 | Solo: pause menu → LEAVE → LEAVE GAME? → LEAVE | Title screen | Phone v1.3.4: pause menu → LEAVE → LEAVE GAME? (STAY / LEAVE) → LEAVE → title screen, no old join error (`b.mp4`). v1.3.5 changes only the solo message ("Round N is saved…"): re-check on the 1.3.5 APK | Pass (phone, v1.3.4) |
 | TC-28 | LAN, 2 instances on one PC: client taps LEAVE mid-round; host leaves mid-round | Client button locked with message; host warned that the game ends for everyone; client sees "GAME OVER — THE HOST LEFT" with Main Menu | As expected (`test_leave.gd`, ROLE=host + ROLE=client, real time) | Executed (AI): Pass |
 | TC-26 | 60 s Solo Round 4 performance scenario | ≥ 55 FPS average on the phone | PC: 59–60 FPS (see `PERFORMANCE.md`) | Phone test needed |
 
@@ -110,10 +111,10 @@ These are PC results, **not** phone tests.
 | H-06 | Solo OUT | Round ends "SILI WINS! STEF IS OUT" | Pass |
 | H-07 | Pause button (solo) | Round PAUSED, menu with settings + HELP + LEAVE; ✕ → PLAYING | Pass |
 | H-08 | HELP | How to Play window opens over the menu; BACK / Esc returns to the menu | Pass |
-| H-09 | Controls layout | Two Layout buttons, chosen one gold; choice saved (`swap_controls`); controls text says left / right half | Pass (desktop run; real touch on phone not tested) |
+| H-09 | Controls layout | Two Layout buttons, chosen one gold; choice saved (`swap_controls`); controls text says left / right half | Pass (desktop run; phone: layout buttons and "right half" text seen in `c.mp4`, v1.3.4) |
 | H-10 | Vibration row | Visible on phone mode; visible but greyed out on desktop ("phones and tablets only") | Pass |
 
-**Not tested:** real phone touch with the swapped layout, LAN host pause showing the
+**Not tested:** playing a round with the swapped layout on the phone, LAN host pause showing the
 settings + HELP window on clients, hearts with several Tubigs over LAN.
 
 ## 4. Defect log
@@ -134,6 +135,30 @@ settings + HELP window on clients, hearts with several Tubigs over LAN.
 | D-12 | Low | 2026-11-29, code review | Compare the name limit in the title-screen box and in `GameState` | One limit | Box allowed 12 letters, `NAME_MAX` and the docs said 16 (a LAN name of 13–16 letters was accepted) | `NAME_MAX = 12`; DT-03 uses a 13-letter name; docs updated | Fixed in v1.3.5; re-run DT-01…DT-06 |
 
 Earlier defects and fixes (v1.0): see `PROJECT_STATE.md` §10 (29 entries).
+
+### v1.3.5 checks (2026-11-29, code changes; to run in Godot and on the 1.3.5 APK)
+
+| ID | Check | Expected | Result |
+|---|---|---|---|
+| DT-01…DT-06 | Name rules with `NAME_MAX = 12` (D-12) | 11-letter "Stef Cerezo" accepted; 13-letter name rejected; symbols rejected; LAN names cleaned and cut to 12 | *run `tools/tests/test_data.gd`* |
+| V-14 | Solo LEAVE GAME? message | "Round N is saved. Come back and tap RESUME to try it again." | *run `tools/tests/test_v12.gd`* |
+| TC-27 | Solo leave on the phone, then RESUME on the title | Title screen; SOLO GAME FOUND offers RESUME at the same round (from Round 2 on) | *phone, 1.3.5 APK* |
+
+### Phone checks (recorded 2026-11-24, screen recordings)
+
+| Clip | Build | What it shows | Tests |
+|---|---|---|---|
+| `d10.mp4` | 1.2.0 | IP box opens a number keyboard; only one "." can be typed → "192.168431", "Invalid address" | D-10 before |
+| `ip.mp4` | 1.3.3 | IP box opens the full keyboard; "192.168.43.1" typed; Connecting… then "Could not connect…" | D-10 after, TC-25 |
+| `p1.mp4` | 1.3.3 | Rename: "Player" deleted, "tester" typed and saved; card shows "tester..." | D-11 |
+| `p2.mp4` | 1.3.3 | Reset my data → "Tap again to confirm" → card still showed the old name; old "Could not connect" message on the title | D-08, D-09 before |
+| `ci.mp4` | 1.3.4 | Home screen 10:38 PM → install → launch → title with v1.3.4 | Clean install, TC-01 |
+| `a.mp4` | 1.3.4 | Rename opens on an empty "Enter your name" field; 11+ letters typed ("testernumbe…") | D-11 re-test, DT-01 |
+| `b.mp4` | 1.3.4 | Wrong IP → Could not connect → CANCEL; Solo → pause → LEAVE GAME? → LEAVE → clean title | D-09 after, TC-25, TC-27 |
+| `c.mp4` | 1.3.4 | Settings: Layout swap ("Joystick left / RUN-USE right"), help text changes to "right half"; Reset my data → "Data cleared" → card shows "Player" | H-09, D-08 after, DT-10 |
+| `perf.mp4` | 1.3.4 | Solo Round 1 (Easy vs 1 Bot): HUD, joystick, RUN, USE at a cooler, Yelo Shield, scroll quiz, TAMA! popup, 5/6 at 2:19 | TC-08, TC-09, TC-17, H-01 |
+
+Not in any clip yet: a round played to the WIN / LOSE panel, a LAN game between two phones, TC-23 (home screen mid-round), vibration.
 
 ## 5. Acceptance summary (to complete)
 
