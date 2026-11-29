@@ -22,7 +22,7 @@ func _go() -> void:
 	var L = load("res://data/leaderboard.gd")
 	_check("DT-01", "valid name accepted", GS.name_problem("Stef Cerezo"), "")
 	_check("DT-02", "empty name rejected", GS.name_problem("   ") != "", true)
-	_check("DT-03", "17-letter name rejected", GS.name_problem("ABCDEFGHIJKLMNOPQ") != "", true)
+	_check("DT-03", "13-letter name rejected", GS.name_problem("ABCDEFGHIJKLM") != "", true)
 	_check("DT-04", "symbols rejected", GS.name_problem("Ana|<b>") != "", true)
 	_check("DT-05", "LAN name cleaned", GS.clean_name("  Ben|x[b]  "), "Benxb")
 	_check("DT-06", "LAN empty name -> Player", GS.clean_name("|||"), "Player")

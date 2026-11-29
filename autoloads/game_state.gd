@@ -107,7 +107,7 @@ func _ready() -> void:
 		InputMap.action_set_deadzone(a, 0.15)   # small joystick tilts still move
 
 
-const NAME_MAX := 16
+const NAME_MAX := 12   # same as max_length of the title-screen name box
 
 ## Why a player name is not allowed ("" = it is fine). Names are shown to
 ## everyone and saved on the leaderboard, so they are kept short and plain.
