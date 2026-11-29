@@ -15,6 +15,11 @@
 | D7 | Answers, help requests, station requests | Gameplay | Memory only (host) | Host | Yes (to the host) | Ends with the round |
 | D8 | Device IP address and a random host id | Network | Memory only | Players on the same network (shown in the Host window) | Yes (LAN discovery, UDP 7778; game, UDP 7777) | Ends when the game closes |
 
+**Online play is not used.** The code for room codes through a relay server exists
+(`server/relay`, `autoloads/relay_peer.gd`), but `RELAY_URL` in `data/online_config.gd` is
+empty, so the PLAY ONLINE buttons stay hidden and no game data leaves the local Wi-Fi or
+hotspot. The game stays local-only in this release.
+
 Not collected: real names, emails, location, contacts, analytics, advertising IDs. No
 internet service, no cloud account.
 

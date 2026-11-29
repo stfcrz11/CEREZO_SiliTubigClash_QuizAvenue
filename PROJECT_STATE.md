@@ -8,6 +8,13 @@ Everything below comes from the actual files in this folder: `.gd`, `.tscn`,
 `project.godot`, `README.md` and `assets/`. Anything I could not confirm from the files is
 marked **[CHECK]**.
 
+> **v1.3.1–v1.3.5 (2026-11-24 to 2026-11-29).** Fixes only, each with its own
+> version and tag: D-10 phone IP keyboard (1.3.1–1.3.2), D-11 rename length
+> (1.3.3), D-08 name card after reset and D-09 stale join error (1.3.4), D-12
+> name limit 12 everywhere and the solo leave message "Round N is saved…"
+> (1.3.5, commit `5c007be`). Tested on a real Android phone (screen
+> recordings listed in `docs/TEST_PLAN.md`). The APK is 1.3.5.
+>
 > **v1.3.0 (2026-11-24).** HUD and pause menu rebuilt from the student's
 > sketches: scroll icon + `0/6` and a name + hearts row per Tubig top left
 > (`scenes/hearts.gd`), round + clock top centre, MAPA + one pause button top

@@ -51,11 +51,26 @@ controls feel OK on the phone?
 
 ## 5. Findings matrix
 
-| # | Finding (observed) | Testers (e.g. P1, P3) | Severity (High/Med/Low) | Change made | Commit | Re-test result |
-|---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+Playtest on builds **v1.1.0** (commit 45e5758) and **v1.2.0** (tag v1.2.0, a601716), 3 testers
+(P1–P3) who did not build the game, TECNO Spark 30C (KL5, Android 14, 720×1600), LAN and Solo vs Bot. Observation sheets:
+the student's evidence folder (one sheet per tester). Severity: **High** = blocks or loses a
+core action (answering, joining); **Medium** = information missed, play continues.
 
-The module asks for at least 3 justified improvements, re-tested, with before-and-after
-screenshots.
+| # | Finding (observed) | Testers | Severity | Change made | Commit | Re-test result |
+|---|---|---|---|---|---|---|
+| F1 | Answering was hard on the phone: the quiz showed 4 full-width numbered bars (1–4) and the time only as small text ("Time to answer: 10") | *P#* | High — answering is the core loop; a missed or wrong tap loses the question | New quiz card: A–D choices in a 2×2 grid with bigger touch targets, a time bar plus a large countdown, ✓ / ✗ marks before the result popup | 861aff6 (v1.2.0) | Phone, v1.3.4: question answered by touch, ✓ shown, TAMA! popup (`perf.mp4`) — Pass |
+| F2 | The top text bar ("Questions 0/6 · Time 2:52 · Frozen 1/1") was hard to read and easy to ignore during the chase | *P#* | Medium — status missed, play continues | HUD rebuilt from the student's sketches: scroll icon + 0/6 and name + 3 hearts top left, clock top centre, MAPA + one pause button top right; dark bar removed | 1a7f5df (v1.3.0) | Phone, v1.3.4 HUD (`perf.mp4`); H-01 Pass |
+| F3 | Joining by IP on the phone failed: the number keyboard allowed only one "." (192.168431 → "Invalid address") | *P#* | High — blocks joining whenever the host is not in the GAMES NEARBY list | IP box uses the full (URL) keyboard; the Join window stays above the keyboard. Reproduced and logged as D-10 | 61ee7d9 (v1.3.1) | Phone: 192.168.43.1 typed, Connecting… (`ip.mp4` v1.3.3, `b.mp4` v1.3.4) — Pass |
+
+*P#*: write which testers hit each finding (e.g. P1, P3).
+
+## 6. Before-and-after screenshots (student's Week 14 evidence folder, `before_after/`)
+
+| Finding | Before | After |
+|---|---|---|
+| F1 quiz | `before_B_quiz_list_huling_hirit_v1.1.jpg` (numbered list, small timer text) | `after_B_quiz_card_v1.3.4.jpg` (A–D card, time bar, ✓) |
+| F2 HUD | `before_A_hud_topbar_tama_v1.1.jpg`, `before_A_result_panel_v1.1.jpg` (text top bar) | `after_A_hud_v1.3.4.jpg`, `after_A_tama_popup_v1.3.4.jpg` (sketch HUD) |
+| F3 IP keyboard | `before_D_join_ip_v1.2.0.jpg`, `before_D_number_keyboard_v1.2.0.jpg` (one dot only) | `after_D_full_keyboard_v1.3.3.jpg` (full keyboard with dots) |
+
+"Before" images are phone screenshots from the playtest builds; "after" images are frames
+from the phone screen recordings of 2026-11-24.

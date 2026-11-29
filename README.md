@@ -27,7 +27,7 @@ entry), where I served as tester and support developer.
 | Platform | Android phones (landscape, touch controls); Windows for development and LAN testing |
 | Engine | Godot 4.7.2-stable, GDScript |
 | Repository | https://github.com/stfcrz11/CEREZO_SiliTubigClash_QuizAvenue |
-| Current commit | run `git log -1 --format=%h` and record it here for each weekly submission |
+| Current commit | `5c007be` — tag `v1.3.5`, the commit the 1.3.5 APK was built from |
 | Install | Android: see [Download and install](#download-and-install). PC: open the folder in Godot 4.7 and press F5 |
 | Known limitations | see "Incomplete / not attempted" and "Known issues" below |
 
@@ -72,7 +72,7 @@ new name. What stays the same, on purpose:
 - The LAN discovery message (`SILITUBIG_TASKAVENUE` in
   `autoloads/network.gd`), so devices on this version still find each other.
 
-## What's new in this update (1.3.0)
+## What's new in 1.3.0 (later fixes: see [Changelog](#changelog))
 
 Built from the student's hand-drawn screen sketches (HUD frame and pause frame).
 
@@ -459,12 +459,12 @@ godot --headless --path . --export-debug "Android" build/SiliTubig_QuizAvenue.ap
 
 ## Build status
 
-Latest export: **Android (debug APK)** — `build/SiliTubig_QuizAvenue_v1.3.4.apk`
-Result: **Success** (2026-11-24, Godot 4.7.2), 72.2 MB, no export warnings.
-Installed from a clean state on the phone (2026-11-24, 10:38 PM, clip `ci.mp4`).
-**1.3.5 has not been exported yet** — export it as `build/SiliTubig_QuizAvenue_v1.3.5.apk`.
+Latest export: **Android (debug APK)** — `build/SiliTubig_QuizAvenue_v1.3.5.apk`
+Result: **Success** (2026-11-29, Godot 4.7.2), 72.2 MB, no export warnings.
+Commit `5c007be`, tag `v1.3.5`; download it from the [Releases page](https://github.com/stfcrz11/CEREZO_SiliTubigClash_QuizAvenue/releases).
+Previous build 1.3.4 was installed from a clean state on the phone (2026-11-24, 10:38 PM, clip `ci.mp4`).
 - Package `com.cerezo.silitubig.taskavenue`, label "Sili-Tubig: Quiz Avenue",
-  version 1.3.4, version code 8, min Android 7.0 (API 24), target API 36,
+  version 1.3.5, version code 9, min Android 7.0 (API 24), target API 36,
   signed with the debug key (checked with apksigner; same certificate as the
   earlier APKs)
 - Permissions: Internet, network/Wi-Fi state, Wi-Fi multicast (for LAN play)

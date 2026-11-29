@@ -6,8 +6,8 @@
 |---|---|
 | Build | 1.3.5 (Android version code 9), commit 5c007be, tag v1.3.5, APK `build/SiliTubig_QuizAvenue_v1.3.5.apk` (last build tested on the phone: 1.3.4, d6a3693) |
 | Development PC | Windows 11 Home, NVIDIA GeForce MX250, Godot 4.7.2-stable |
-| Target devices | Android phone, 1600×720 screen recordings, Android keyboard (Gboard-style) — *fill in: phone model and Android version*; Windows 11 PC |
-| Phone evidence | Screen recordings of 2026-11-24 in the student's Videos folder (listed in §3, "Phone checks", and in `RELEASE_CHECKLIST.md` §3) |
+| Target devices | TECNO Spark 30C (model KL5), Android 14, 720×1600 screen; Windows 11 PC |
+| Phone evidence | Screen recordings of 2026-11-24 in the student's evidence folders (Week_15: d10, ip, p1, p2, a, b, c; Week_17: ci, clean_install, perf) (listed in §3, "Phone checks", and in `RELEASE_CHECKLIST.md` §3) |
 | Network | Phone hotspot or home Wi-Fi, UDP ports 7777 (game) and 7778 (discovery) allowed |
 
 **Acceptance criteria (release candidate):** all critical paths below pass on a phone; no open
