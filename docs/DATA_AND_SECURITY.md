@@ -1,12 +1,12 @@
 # Player Data, Security and Service Component (SA5 data inventory · PT5)
 
-**Version:** 1.2.0 · **Identity model:** local profile (no account)
+**Version:** 1.3.5 · **Identity model:** local profile (no account)
 
 ## 1. Data inventory
 
 | # | Data item | Source | Where it is kept | Who can access it | Sent over the network? | How it is deleted / reset |
 |---|---|---|---|---|---|---|
-| D1 | Player display name (max 16 chars) | Typed on the title screen | `user://player_settings.cfg` [player] name | This device | Yes, to the LAN host and the other players in the game | Settings → Reset my data |
+| D1 | Player display name (max 12 chars) | Typed on the title screen | `user://player_settings.cfg` [player] name | This device | Yes, to the LAN host and the other players in the game | Settings → Reset my data |
 | D2 | Audio settings (music/sfx on, volume) | Settings window | `user://player_settings.cfg` [audio] | This device | No | Reset my data |
 | D3 | Touch controls, vibration, Show FPS toggles | Settings window | `user://player_settings.cfg` [controls] | This device | No | Reset my data |
 | D4 | Best solo round cleared (0–4) | End of a won solo round | `user://player_settings.cfg` [solo] best_round | This device | No | Reset my data |
@@ -48,7 +48,7 @@ the device. "Reset my data" acts as sign-out/profile reset.
 
 | Control | Where | What it protects against |
 |---|---|---|
-| Name validation: 1–16 chars, letters/numbers/space/`- _ . '`/ñ; clear error message | `GameState.name_problem()`, title screen | Very long or markup names breaking other players' screens or the leaderboard file |
+| Name validation: 1–12 chars, letters/numbers/space/`- _ . '`/ñ; clear error message | `GameState.name_problem()`, title screen | Very long or markup names breaking other players' screens or the leaderboard file |
 | Server-side name cleaning for every joining player | `Network._register_player_name` → `GameState.clean_name()` | A modified client sending a bad name |
 | Host-authoritative rules: only the player who owns a question may answer it; station use is checked for role, distance, cooldown and retry wait | `maze_game.gd` `_host_receive_answer`, `_host_try_interact` | A client giving itself points or power-ups |
 | A 7th player and joins after the start are refused | `network.gd _on_peer_connected` | Overfilled or hijacked rounds |
@@ -66,7 +66,7 @@ Executed 2026-11-10 on the development PC (Windows 11, Godot 4.7.2), by Claude (
 |---|---|---|---|---|
 | DT-01 | Valid name "Stef Cerezo" | Accepted | Accepted | Pass |
 | DT-02 | Empty name | Rejected with message | Rejected | Pass |
-| DT-03 | 17-character name | Rejected | Rejected | Pass |
+| DT-03 | 13-character name | Rejected | Rejected | Pass |
 | DT-04 | Name with symbols `Ana\|<b>` | Rejected | Rejected | Pass |
 | DT-05 | LAN name `  Ben\|x[b]  ` cleaned by host | `Benxb` | `Benxb` | Pass |
 | DT-06 | LAN name of only symbols | `Player` | `Player` | Pass |

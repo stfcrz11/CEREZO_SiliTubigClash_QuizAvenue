@@ -12,7 +12,7 @@ entry), where I served as tester and support developer.
 | Project information | |
 |---|---|
 | Game title | Sili-Tubig: Quiz Avenue (short name: Quiz Avenue; called "Task Avenue" before 1.2.0) |
-| Version | **1.2.0** (Android version code 4) — `application/config/version` in `project.godot` |
+| Version | **1.3.5** (Android version code 9) — `application/config/version` in `project.godot` |
 | Theme | Board Games or Brain Games (trivia chase), built on the Filipino street game *sili-tubig* — see `docs/THEME_AND_DESIGN.md` |
 | Platform | Android phones (landscape, touch controls); Windows for development and LAN testing |
 | Engine | Godot 4.7.2-stable, GDScript |
@@ -426,11 +426,12 @@ godot --headless --path . --export-debug "Android" build/SiliTubig_QuizAvenue.ap
 
 ## Build status
 
-Latest export: **Android (debug APK)** — `build/SiliTubig_QuizAvenue.apk`
-Result: **Success** (2026-11-21, Godot 4.7.2), 72.2 MB, no export warnings.
-**1.3.0 has not been exported yet** — the APK above is still 1.2.0.
+Latest export: **Android (debug APK)** — `build/SiliTubig_QuizAvenue_v1.3.4.apk`
+Result: **Success** (2026-11-24, Godot 4.7.2), 72.2 MB, no export warnings.
+Installed from a clean state on the phone (2026-11-24, 10:38 PM, clip `ci.mp4`).
+**1.3.5 has not been exported yet** — export it as `build/SiliTubig_QuizAvenue_v1.3.5.apk`.
 - Package `com.cerezo.silitubig.taskavenue`, label "Sili-Tubig: Quiz Avenue",
-  version 1.2.0, version code 4, min Android 7.0 (API 24), target API 36,
+  version 1.3.4, version code 8, min Android 7.0 (API 24), target API 36,
   signed with the debug key (checked with apksigner; same certificate as the
   earlier APKs)
 - Permissions: Internet, network/Wi-Fi state, Wi-Fi multicast (for LAN play)
@@ -442,6 +443,33 @@ Result: **Success** (2026-11-21, Godot 4.7.2), 72.2 MB, no export warnings.
   by `tools/art/make_icon.py`), also the Windows .ico.
 
 ## Changelog
+
+### 1.3.5 — wording and name limit (version code 9)
+
+- Solo LEAVE GAME? window now says what is kept: "Round N is saved. Come
+  back and tap RESUME to try it again." (`maze_game.gd _on_leave_pressed()`).
+  LAN host and player messages unchanged.
+- Name limit is 12 letters everywhere: `GameState.NAME_MAX` was 16 while the
+  title-screen box allowed 12 (D-12). Older saved names longer than 12 are
+  shortened when loaded. DT-03 now checks a 13-letter name.
+
+### 1.3.4 — title defects (version code 8)
+
+- D-08: the title name card refreshes right after Reset my data
+  (`GameState.data_reset` signal).
+- D-09: the Join/Host window clears its error when closed; the title error
+  label is capped at 2 lines.
+
+### 1.3.3 — phone rename (version code 7)
+
+- D-11: the rename box opens the keyboard on an empty field, then fills in
+  the saved name, so all 12 letters can be typed on Android.
+
+### 1.3.1 / 1.3.2 — phone keyboard (version code 6)
+
+- D-10: the IP box uses the URL keyboard, so several dots can be typed; the
+  name and Join windows stay above the keyboard. 1.3.2 corrected the version
+  metadata.
 
 ### 1.3.0 — HUD and pause menu update (version code 5)
 
