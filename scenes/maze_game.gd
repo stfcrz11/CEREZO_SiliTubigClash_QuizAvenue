@@ -1993,7 +1993,8 @@ func _on_host_left() -> void:
 
 
 ## LEAVE button (in the pause menu). Who may leave during a round:
-##   solo / test mode  - any time ("Your progress in this run will be lost.")
+##   solo              - any time ("Round N is saved. Come back and tap RESUME...")
+##   test mode         - any time ("Your progress in this run will be lost.")
 ##   LAN host          - any time, but it ends the game for everyone
 ##   LAN player        - only when the round is over (the menu has no LEAVE until then)
 ## It opens the "LEAVE GAME?" window (scenes/confirm_modal.gd): STAY / LEAVE.
@@ -2013,6 +2014,9 @@ func _on_leave_pressed() -> void:
 	var host_mid_round: bool = Network.online and multiplayer.is_server() \
 		and GameState.round_state != GameState.RoundState.ENDED
 	var message := "Your progress in this run will be lost."
+	if Network.solo_bot:
+		# the round number stays in SoloSave; RESUME on the title restarts it
+		message = "Round %d is saved. Come back and tap RESUME to try it again." % Network.solo_round
 	if host_mid_round:
 		message = "You are the host. Leaving ends the game for everyone."
 	elif Network.online:
